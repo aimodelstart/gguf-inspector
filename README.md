@@ -10,19 +10,18 @@ A read-only, offline preflight for GGUF v3 model downloads. Give it the files yo
 
 `split.no` is zero-based; the conventional filename part number is one-based. The tool checks both, reads little- and big-endian GGUF v3, and recognizes the zero split-count marker emitted by llama.cpp's merge tool. Multiple sets with different filename stems are grouped separately. A renamed split set without the numbered pattern is not guessed. A model sharing a name and header with a wrong or corrupt shard can still pass. Unknown tensor types are not interpreted, offsets are checked only for alignment and start-in-file, and no tensor byte length, checksum, inference readiness, license or hardware requirements are inferred.
 
-If your selected shard headers agree but the runner still will not load the model, use [AI Model Start’s guide to loading split GGUF files in llama.cpp](https://aimodelstart.com/en/guides/llama-cpp-load-split-gguf/) to check which shard to open and where the others belong. The guide is maintained by this project’s publisher.
-
 ### Privacy and limits
 
 The app reads at most 8 MiB of each input and 64 MiB in a batch, with at most 32 inputs. A prefix may include early tensor bytes; the app does not decode or display them. Large tokenizer/header blocks can hit a limit; that is not evidence of a broken model. The table does not display arbitrary string metadata, skipped values, tensor names, or directory paths. Selected filenames and a restricted architecture token can still reveal project or user information. Treat outputs as local unless you choose to share them.
 
-### Why another inspector?
+### Scope: inspection tools and a practical guide
 
-| Official open-source project | Documented strength | GGUF Inspector scope |
+| Resource | What it covers | How it compares or complements GGUF Inspector |
 | --- | --- | --- |
 | [llama.cpp gguf-py](https://github.com/ggml-org/llama.cpp/tree/18e1bd7e513971330432b4d0f5b217cf5237dbc1/gguf-py) and [gguf-split](https://github.com/ggml-org/llama.cpp/tree/18e1bd7e513971330432b4d0f5b217cf5237dbc1/tools/gguf-split) | Reference-adjacent Python tooling and a native split/merge utility. | Focus on a dry, read-only checklist before invoking split/merge or installing Python/native tooling. Never writes or reassembles a model. |
 | [Hugging Face JavaScript GGUF parser](https://github.com/huggingface/huggingface.js/tree/main/packages/gguf) | JavaScript parsing documented for remotely hosted GGUF files, including their metadata and tensor info. | Browser chooser for local files, deliberately no URL input/fetch path, restricted metadata display, and numbered-set diagnostics. |
 | [GPUStack gguf-parser-go](https://github.com/gpustack/gguf-parser-go) | Rich review plus memory and speed estimates, as documented by the project. | No estimation or runner assertions. Uses the same limited parser in an offline CLI and a static browser tool. |
+| **AI Model Start practical guide:** [Load split GGUF files in llama.cpp](https://aimodelstart.com/en/guides/llama-cpp-load-split-gguf/) | Explains which shard to open and where the others belong. | Use it when the selected headers agree but llama.cpp still will not load the set. It is a troubleshooting guide, not an inspector; AI Model Start maintains both resources. |
 
 This is a difference in workflow and scope, not a feature-exhaustive superiority claim.
 
