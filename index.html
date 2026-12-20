@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="index,follow">
+<title>GGUF Inspector — Check GGUF metadata and shard sets offline</title>
+<meta name="description" content="Check GGUF v3 headers and split-model filenames locally. See missing shards and mismatched metadata without uploading or running a model.">
+<link rel="canonical" href="https://aimodelstart.github.io/gguf-inspector/">
+<style>html{color-scheme:dark}body{margin:0;background:#101729;color:#f5f6ff;font:1rem/1.55 system-ui,sans-serif}main{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,3rem)}h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.03;margin:.6rem 0}.panel{background:#17233a;border:1px solid #405374;border-radius:15px;padding:1.3rem;margin:1.4rem 0}.eyebrow,a,code{color:#a1f4da}.muted{color:#becce5}.actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}button,input::file-selector-button{background:#273656;color:#f5f6ff;border:1px solid #526688;border-radius:.6rem;padding:.5rem;font:inherit;cursor:pointer}:focus-visible{outline:3px solid #a1f4da;outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}</style>
+</head><body><main>
+<p class="eyebrow">LOCAL FILES · GGUF V3 · READ ONLY</p><h1>GGUF Inspector</h1>
+<p>Find missing GGUF shards and disagreements between filenames and metadata before starting a large model load.</p>
+<section class="panel" aria-labelledby="picker"><h2 id="picker">Inspect a file or shard set</h2>
+<label for="files">Choose up to 32 local .gguf files</label>
+<div class="actions"><input id="files" type="file" accept=".gguf" multiple><button id="sample" type="button">Try the synthetic pair</button><button id="clear" type="button">Clear</button></div>
+<p class="muted">Reads bounded prefixes: up to 8 MiB per file, 64 MiB in a batch. No uploads, no model execution and no tensor values decoded. Metadata may exceed the cap; this is reported as a limit, not file corruption.</p>
+<p id="status" role="status" aria-live="polite">Choose files or try the sample.</p>
+<noscript><p>JavaScript is required. You can also use the offline CLI.</p></noscript></section>
+<section id="results" class="panel" hidden aria-labelledby="results-title"><h2 id="results-title">Inspection results</h2><div id="summary"></div><details><summary>Selected header fields and warnings</summary><pre id="details"></pre></details></section>
+<section class="panel"><h2>What a match means</h2>
+<p>“Headers agree” means the selected filenames, shard numbers and available header fields are consistent. It does not prove the weights are intact, belong to the same revision, fit in memory or will load in a particular runner. Compare exact published filenames and checksums when the publisher supplies them.</p>
+<p>Use the <a href="https://aimodelstart.com/en/guides/llama-cpp-load-split-gguf/" target="_blank" rel="noopener noreferrer">llama.cpp guide to loading split GGUF files</a> once the expected parts are in one folder.</p>
+<p class="muted">The inspector never displays arbitrary metadata strings or local directory paths. It does show filenames and a restricted architecture identifier; review these before sharing results.</p></section></main>
+<script src="./inspector.js"></script>
+<script src="./samples.js"></script>
+<script src="./browser.js"></script>
+</body></html>

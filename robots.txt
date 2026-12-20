@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aimodelstart.github.io/gguf-inspector/sitemap.xml
