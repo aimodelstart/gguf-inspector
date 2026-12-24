@@ -14,6 +14,19 @@ A read-only, offline preflight for GGUF v3 model downloads. Give it the files yo
 
 The app reads at most 8 MiB of each input and 64 MiB in a batch, with at most 32 inputs. A prefix may include early tensor bytes; the app does not decode or display them. Large tokenizer/header blocks can hit a limit; that is not evidence of a broken model. The table does not display arbitrary string metadata, skipped values, tensor names, or directory paths. Selected filenames and a restricted architecture token can still reveal project or user information. Treat outputs as local unless you choose to share them.
 
+### Reproduce a limit: header agreement is not a file checksum
+
+Generate the synthetic fixtures and run the regression test (Python 3 and Node.js 22+):
+
+```sh
+python3 fixtures.py
+node test.mjs
+```
+
+The test makes temporary copies of the two toy shards, then changes only the final synthetic float in the second shard from 0.0 to 1.0. The two files have the same name, length and header, but different SHA-256 digests. Both pairs produce the same CLI result: `headers agree`, no missing shards or warnings. This is expected; the inspector does not validate tensor contents. The test removes its temporary copies and does not change the original fixtures or use real model files.
+
+For an actual download, compare each exact file with trusted publisher checksums when available. Calculating a local digest alone establishes neither correctness nor provenance. A matching header is not a promise that a model will load or run.
+
 ### Scope: inspection tools and a practical guide
 
 | Resource | What it covers | How it compares or complements GGUF Inspector |
